@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Light Weaver Studio – Learn photography online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECEFF3;--bg2:#E1E6EE;--ink:#12143A;--mute:#53577A;--line:#C9CFDD;--card:#F8F9FB;--btn:#12143A;--btnt:#F8F9FB;
+--t1:#FF6B4A;--t2:#FFC24B;--t3:#3DDC97;--t4:#4AA8FF;--t5:#8B5CF6;
+--d:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;--b:'Instrument Sans','Helvetica Neue',Arial,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1030;--bg2:#161949;--ink:#EEF0FA;--mute:#A3A8CF;--line:#2B2F66;--card:#171A4A;--btn:#EEF0FA;--btnt:#12143A}}
+:root[data-theme="dark"]{--bg:#0E1030;--bg2:#161949;--ink:#EEF0FA;--mute:#A3A8CF;--line:#2B2F66;--card:#171A4A;--btn:#EEF0FA;--btnt:#12143A}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--b);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--t4);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--d);margin:0;letter-spacing:-.03em;line-height:1.02}
+h1{font-size:clamp(46px,8.4vw,116px);font-weight:800}
+h2{font-size:clamp(34px,5vw,64px);font-weight:800}
+h3{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+p{margin:0}
+.lead{font-size:clamp(18px,2vw,22px);color:var(--mute);max-width:52ch}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px var(--d);letter-spacing:-.03em}
+.nl{display:flex;gap:30px;font-size:15px;font-weight:500;color:var(--mute)}
+.nl a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--btn);color:var(--btnt);padding:14px 26px;border-radius:999px;font:600 16px var(--b);border:0;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+@media(max-width:760px){.nl{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:88px 0 110px}
+.beams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.beams path{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1800;stroke-dashoffset:1800;animation:draw 3.2s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero .wrap{position:relative}
+.hero h1{max-width:11ch}
+.hero .lead{margin:30px 0 38px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.proof{display:flex;gap:44px;margin-top:70px;flex-wrap:wrap}
+.proof b{font:800 40px var(--d);letter-spacing:-.03em;display:block;line-height:1}
+.proof span{font-size:14px;color:var(--mute)}
+
+/* lab */
+.lab{background:var(--ink);color:#EEF0FA;padding:110px 0;--mute:#A3A8CF}
+.lab .grid{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:center}
+.lab h2{margin-bottom:22px}
+.ctl{margin-top:34px;display:grid;gap:22px}
+.ctl label{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:8px}
+.ctl label output{font-family:var(--d);font-size:20px;letter-spacing:-.02em}
+input[type=range]{width:100%;accent-color:var(--t2);height:28px;cursor:pointer}
+.tip{margin-top:26px;padding:16px 18px;border-left:3px solid var(--t2);background:rgba(255,255,255,.06);border-radius:0 12px 12px 0;font-size:15.5px;min-height:84px}
+.frame{border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);position:relative;aspect-ratio:5/3;background:#000}
+.frame svg{display:block;width:100%;height:100%}
+#scene{transition:filter .25s}
+.hud{position:absolute;left:14px;bottom:12px;right:14px;display:flex;justify-content:space-between;font:600 14px var(--d);color:#fff;text-shadow:0 1px 6px #000}
+@media(max-width:900px){.lab .grid{grid-template-columns:1fr}}
+
+/* sections */
+section{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.courses{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.c{position:relative;overflow:hidden;border-radius:24px;padding:32px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;background:var(--card);border:1px solid var(--line);transition:transform .3s}
+.c:hover{transform:translateY(-4px)}
+.c .meta{font-size:14px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap}
+.c p{color:var(--mute);margin-top:12px;max-width:40ch;font-size:16px}
+.c.a{grid-column:span 7;background:linear-gradient(140deg,#FF6B4A,#FFC24B);color:#12143A;border:0}
+.c.a p,.c.a .meta{color:#3a2a22}
+.c.a h3{font-size:clamp(32px,4vw,52px);font-weight:800}
+.c.b{grid-column:span 5}
+.c.d{grid-column:span 5}
+.c.e{grid-column:span 7;background:linear-gradient(140deg,#4AA8FF,#8B5CF6);color:#fff;border:0}
+.c.e p,.c.e .meta{color:#E7E5FF}
+.c.e h3{font-size:clamp(32px,4vw,52px);font-weight:800}
+.glyph{position:absolute;right:-30px;top:-30px;width:220px;opacity:.35}
+@media(max-width:860px){.c.a,.c.b,.c.d,.c.e{grid-column:span 12}}
+
+/* method */
+.method{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.step{padding:0 24px 0 0}
+.thread{height:6px;border-radius:6px;margin-bottom:28px;background:var(--c)}
+.step h3{margin-bottom:10px}
+.step p{color:var(--mute);font-size:16px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr;gap:40px 20px}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* quote */
+.quote{padding:130px 0}
+blockquote{margin:0;font:600 clamp(28px,4.4vw,56px)/1.12 var(--d);letter-spacing:-.03em;max-width:22ch}
+.who{margin-top:34px;display:flex;align-items:center;gap:14px;color:var(--mute);font-size:15px}
+.av{width:48px;height:48px;border-radius:50%;background:conic-gradient(var(--t1),var(--t2),var(--t3),var(--t4),var(--t5),var(--t1))}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:980px}
+.plan{border-radius:24px;padding:38px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:22px}
+.plan.hl{background:var(--ink);color:#EEF0FA;border:0}
+.plan.hl li{color:#C9CDEE}
+.price{font:800 56px var(--d);letter-spacing:-.04em;line-height:1}
+.price small{font:500 16px var(--b);letter-spacing:0;color:var(--mute)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{color:var(--mute);padding-left:28px;position:relative;font-size:16px}
+li:before{content:"";position:absolute;left:0;top:.55em;width:16px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--t1),var(--t4))}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan.hl .btn{background:#EEF0FA;color:#12143A}
+@media(max-width:760px){.plans{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:70px 0 50px}
+.fcta{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:70px}
+.fl{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mute);font-size:14.5px}
+@media(prefers-reduced-motion:reduce){.beams path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#top" aria-label="Light Weaver Studio home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21 C10 8 20 8 26 21" fill="none" stroke="#FF6B4A" stroke-width="2.4" stroke-linecap="round"/><path d="M4 15 C11 4 19 4 26 15" fill="none" stroke="#4AA8FF" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="15" r="2.6" fill="#FFC24B"/></svg>Light Weaver Studio</a>
+<div class="nl"><a href="#lab">Try the lab</a><a href="#courses">Courses</a><a href="#method">How it works</a><a href="#pricing">Pricing</a></div>
+<a class="btn" href="#pricing">Start learning</a>
+</div></nav>
+
+<header class="hero" id="top">
+<svg class="beams" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#FF6B4A" stop-opacity="0"/><stop offset=".5" stop-color="#FFC24B"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+<g stroke="url(#g)">
+<path d="M1440 40 C1100 80 900 380 760 420 S 560 640 300 760" style="animation-delay:.1s;stroke:#FF6B4A"/>
+<path d="M1440 120 C1120 140 930 400 790 430 S 600 650 360 760" style="animation-delay:.3s;stroke:#FFC24B"/>
+<path d="M1440 200 C1140 210 960 420 820 440 S 640 660 420 760" style="animation-delay:.5s;stroke:#3DDC97"/>
+<path d="M1440 280 C1160 280 990 440 850 450 S 680 670 480 760" style="animation-delay:.7s;stroke:#4AA8FF"/>
+<path d="M1440 360 C1180 350 1020 460 880 460 S 720 680 540 760" style="animation-delay:.9s;stroke:#8B5CF6"/>
+</g>
+<circle cx="820" cy="440" r="64" fill="none" stroke="var(--ink)" stroke-opacity=".25" stroke-width="1.5"/>
+<circle cx="820" cy="440" r="30" fill="none" stroke="var(--ink)" stroke-opacity=".25" stroke-width="1.5"/>
+</svg>
+<div class="wrap">
+<h1>Learn to see light. Then shape it.</h1>
+<p class="lead">Photography courses taught by working photographers. Every lesson ends with a real assignment and feedback on your frames.</p>
+<div class="cta"><a class="btn" href="#lab">Try the exposure lab</a><a class="btn o" href="#courses">Browse courses</a></div>
+<div class="proof"><div><b>42,000</b><span>students in 96 countries</span></div><div><b>180</b><span>video lessons, 4K</span></div><div><b>4.9</b><span>average course rating</span></div></div>
+</div>
+</header>
+
+<section class="lab" id="lab">
+<div class="wrap grid">
+<div>
+<h2>Change the settings. Watch the photo change.</h2>
+<p class="lead">Exposure is three dials working together. Move them here before you ever touch a camera.</p>
+<div class="ctl">
+<div><label for="ap">Aperture <output id="apo">f/5.6</output></label><input id="ap" type="range" min="0" max="6" value="3"></div>
+<div><label for="sh">Shutter speed <output id="sho">1/125</output></label><input id="sh" type="range" min="0" max="6" value="3"></div>
+<div><label for="is">ISO <output id="iso">400</output></label><input id="is" type="range" min="0" max="6" value="2"></div>
+</div>
+<div class="tip" id="tip" aria-live="polite"></div>
+</div>
+<div class="frame">
+<svg viewBox="0 0 500 300" role="img" aria-label="Sample landscape that responds to the exposure sliders">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3A8C"/><stop offset=".6" stop-color="#FF8A5C"/><stop offset="1" stop-color="#FFD27A"/></linearGradient>
+<filter id="bgb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="bgbv" stdDeviation="3"/></filter>
+<filter id="mb" x="-60%" y="-20%" width="220%" height="140%"><feGaussianBlur id="mbv" stdDeviation="0 0"/></filter>
+<filter id="nz"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<g id="scene">
+<g filter="url(#bgb)">
+<rect width="500" height="300" fill="url(#sky)"/>
+<circle cx="360" cy="150" r="46" fill="#FFF1C2"/>
+<path d="M0 190 L70 120 L130 170 L210 90 L300 180 L380 130 L500 200 L500 300 L0 300Z" fill="#4B3F8F"/>
+<path d="M0 225 L90 170 L170 215 L260 160 L360 220 L450 175 L500 210 L500 300 L0 300Z" fill="#2B2566"/>
+</g>
+<rect y="248" width="500" height="52" fill="#16123F"/>
+<g filter="url(#mb)"><g id="runner"><circle cx="150" cy="212" r="11" fill="#FFC24B"/><path d="M150 222 L142 250 M150 222 L160 248 M150 230 L134 238 M150 230 L166 236" stroke="#FFC24B" stroke-width="5" stroke-linecap="round" fill="none"/></g></g>
+</g>
+<rect id="noise" width="500" height="300" filter="url(#nz)" opacity="0" style="mix-blend-mode:overlay"/>
+</svg>
+<div class="hud"><span id="h1"></span><span id="h2"></span></div>
+</div>
+</div>
+</section>
+
+<section id="courses">
+<div class="wrap">
+<div class="head"><h2>Four courses.<br>One way of seeing.</h2><p class="lead">Start anywhere. Each course stands alone and works with any camera, including your phone.</p></div>
+<div class="courses">
+<a class="c a" href="#pricing"><svg class="glyph" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#12143A" stroke-width="3"/><path d="M50 4 L74 60M96 50 L40 74M50 96 L26 40M4 50 L60 26" stroke="#12143A" stroke-width="3"/></svg><div class="meta"><span>Beginner</span><span>32 lessons</span><span>9 hours</span></div><div><h3>Exposure Foundations</h3><p>Aperture, shutter and ISO until they feel like instinct. Shoot fully manual by week three.</p></div></a>
+<a class="c b" href="#pricing"><div class="meta"><span>Intermediate</span><span>28 lessons</span><span>8 hours</span></div><div><h3>Window Light Portraits</h3><p>Make flattering portraits at home with one window, one reflector and no flash.</p></div></a>
+<a class="c d" href="#pricing"><div class="meta"><span>Intermediate</span><span>36 lessons</span><span>11 hours</span></div><div><h3>Composition in the Street</h3><p>See geometry, timing and story in ordinary places, then act on it in half a second.</p></div></a>
+<a class="c e" href="#pricing"><svg class="glyph" viewBox="0 0 100 100" aria-hidden="true"><path d="M5 80 C30 10 70 10 95 80 M5 60 C30 -10 70 -10 95 60 M5 40 C30 -30 70 -30 95 40" stroke="#fff" stroke-width="3" fill="none"/></svg><div class="meta"><span>Advanced</span><span>40 lessons</span><span>14 hours</span></div><div><h3>Editing with Intent</h3><p>Colour, contrast and tone in Lightroom. Build a look of your own and keep it consistent.</p></div></a>
+</div></div>
+</section>
+
+<section class="method" id="method">
+<div class="wrap">
+<div class="head"><h2>Every lesson follows the same loop.</h2><p class="lead">Short video, a real assignment, feedback you can act on, then a better next frame.</p></div>
+<div class="steps">
+<div class="step" style="--c:var(--t1)"><div class="thread"></div><h3>Watch</h3><p>Ten-minute lessons shot over the shoulder, so you see the settings and the result together.</p></div>
+<div class="step" style="--c:var(--t2)"><div class="thread"></div><h3>Shoot</h3><p>A focused assignment each lesson. One idea, a few frames, no gear shopping list.</p></div>
+<div class="step" style="--c:var(--t3)"><div class="thread"></div><h3>Share</h3><p>Upload your best three. An instructor marks them up with notes and a redraw of your crop.</p></div>
+<div class="step" style="--c:var(--t4)"><div class="thread"></div><h3>Refine</h3><p>Reshoot with the notes in mind. Your before and after builds a portfolio as you learn.</p></div>
+</div></div>
+</section>
+
+<section class="quote"><div class="wrap">
+<blockquote>I stopped asking what settings to use. I started asking what the light is doing.</blockquote>
+<div class="who"><div class="av"></div><div>Marisol Ketteridge, hobbyist turned wedding second shooter</div></div>
+</div></section>
+
+<section id="pricing" style="padding-top:20px">
+<div class="wrap">
+<div class="head"><h2>Pay once, or learn everything.</h2></div>
+<div class="plans">
+<div class="plan"><h3>Single course</h3><div class="price">$89 <small>one-time</small></div><ul><li>Lifetime access to one course</li><li>Assignments with community feedback</li><li>Downloadable presets and cheat sheets</li></ul><a class="btn o" href="#courses">Choose a course</a></div>
+<div class="plan hl"><h3>Studio Pass</h3><div class="price">$24 <small>per month</small></div><ul><li>All four courses, plus new releases</li><li>Instructor feedback on every assignment</li><li>Monthly live critique sessions</li><li>Cancel any time</li></ul><a class="btn" href="#top">Get the Studio Pass</a></div>
+</div></div>
+</section>
+
+<footer><div class="wrap">
+<div class="fcta"><h2>Your next photo<br>can be your best one.</h2><a class="btn" href="#pricing">Start learning</a></div>
+<div class="fl"><span>© 2026 Light Weaver Studio</span><span>Courses · Pricing · Support · Privacy</span></div>
+</div></footer>
+
+<script>
+var A=[1.8,2.8,4,5.6,8,11,16],S=[1/1000,1/500,1/250,1/125,1/60,1/30,1/15],SL=["1/1000","1/500","1/250","1/125","1/60","1/30","1/15"],I=[100,200,400,800,1600,3200,6400];
+var $=function(i){return document.getElementById(i)};
+function upd(){
+var a=+$("ap").value,s=+$("sh").value,i=+$("is").value;
+$("apo").textContent="f/"+A[a];$("sho").textContent=SL[s];$("iso").textContent=I[i];
+var stops=Math.log2((1/(A[a]*A[a]))*S[s]*I[i]/((1/64)*(1/125)*100));
+var br=Math.min(2.4,Math.max(.28,Math.pow(2,stops*.42)));
+$("scene").style.filter="brightness("+br.toFixed(2)+")";
+$("bgbv").setAttribute("stdDeviation",(7-a*1.25).toFixed(2));
+$("mbv").setAttribute("stdDeviation",(s*2.6).toFixed(1)+" 0");
+$("noise").setAttribute("opacity",(i*.085).toFixed(2));
+$("h1").textContent="f/"+A[a]+"  "+SL[s]+"  ISO "+I[i];
+var e=stops>1.2?"Overexposed":stops<-1.2?"Underexposed":"Well exposed";$("h2").textContent=e;
+var t=[];
+t.push(a<2?"A wide aperture melts the background and isolates your subject.":a>4?"A small aperture keeps the whole scene sharp, from the runner to the mountains.":"A middle aperture balances background detail and subject separation.");
+t.push(s>3?"The slow shutter smears the runner across the frame.":s<2?"A fast shutter freezes the runner mid-stride.":"");
+t.push(i>4?"High ISO brightens the shot but adds grain.":"");
+$("tip").textContent=t.filter(Boolean).join(" ");
+}
+["ap","sh","is"].forEach(function(k){$(k).addEventListener("input",upd)});upd();
+</script>
+</body>
+</html>
